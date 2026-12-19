@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apps for the GNOME desktop · Brent Holden</title>
+  <meta name="description" content="Small, focused GNOME apps for Fedora and Linux: AirPlay and Chromecast, a teleprompter, theme browsing, a PipeWire patchbay, drag-and-drop shelves, media optimizing, update checking and careful app removal.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f5f4;
+      --ink: #1e1e20;
+      --dim: #5e5c64;
+      --line: #deddda;
+      --card: #ffffff;
+      --card-line: rgba(0, 0, 0, .08);
+      --shadow: 0 1px 3px rgba(0, 0, 0, .08), 0 10px 28px rgba(0, 0, 0, .08);
+      --shadow-hover: 0 2px 6px rgba(0, 0, 0, .1), 0 18px 40px rgba(0, 0, 0, .14);
+      --focus: #3584e4;
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1d1d20;
+        --ink: #f6f5f4;
+        --dim: #b5b3ba;
+        --line: #3a3a3f;
+        --card: #2a2a2e;
+        --card-line: rgba(255, 255, 255, .07);
+        --shadow: 0 1px 3px rgba(0, 0, 0, .4), 0 10px 28px rgba(0, 0, 0, .35);
+        --shadow-hover: 0 2px 6px rgba(0, 0, 0, .45), 0 18px 40px rgba(0, 0, 0, .5);
+        --focus: #78aeed;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 4rem 1.25rem 4rem;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Cantarell, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 68rem; margin: 0 auto; }
+
+    header { text-align: center; margin-bottom: 3rem; }
+    h1 {
+      margin: 0 0 .7rem;
+      font-size: clamp(2rem, 6vw, 2.9rem);
+      line-height: 1.12; letter-spacing: -.022em; font-weight: 700;
+      text-wrap: balance;
+    }
+    .lede {
+      margin: 0 auto; max-width: 38rem;
+      font-size: 1.15rem; color: var(--dim); text-wrap: pretty;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+      gap: 1.25rem;
+      margin: 0; padding: 0; list-style: none;
+    }
+    .card {
+      display: flex; flex-direction: column; height: 100%;
+      background: var(--card); color: inherit; text-decoration: none;
+      border-radius: var(--radius);
+      box-shadow: 0 0 0 1px var(--card-line), var(--shadow);
+      overflow: hidden;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--card-line), var(--shadow-hover); }
+    .card:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+    /* Each band takes the app's own page colour. */
+    .band {
+      display: grid; place-items: center;
+      height: 8.5rem;
+      background: var(--tint);
+    }
+    @media (prefers-color-scheme: dark) {
+      .band { background: color-mix(in srgb, var(--tint) 32%, #1d1d20); }
+    }
+    .band img {
+      width: 76px; height: 76px;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .18));
+      transition: transform .18s ease;
+    }
+    .card:hover .band img { transform: scale(1.06); }
+
+    .body { display: flex; flex-direction: column; flex: 1; padding: 1rem 1.15rem 1.15rem; }
+    .name { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em; }
+    .tagline { margin: .3rem 0 .9rem; color: var(--dim); font-size: .95rem; line-height: 1.45; flex: 1; }
+    .meta { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+    .chip {
+      padding: .12rem .6rem; border-radius: 999px;
+      background: color-mix(in srgb, var(--tint) 45%, transparent);
+      font-size: .78rem; font-weight: 600; color: var(--ink);
+    }
+    .go { font-size: .88rem; font-weight: 700; color: var(--dim); white-space: nowrap; }
+    .card:hover .go { color: var(--ink); }
+
+    .note {
+      margin: 3rem auto 0; max-width: 40rem;
+      text-align: center; color: var(--dim); font-size: .95rem;
+    }
+    .note code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+
+    footer {
+      margin: 3rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.25rem;
+      font-size: .9rem; color: var(--dim);
+    }
+    footer a { color: inherit; text-underline-offset: 3px; }
+    footer a:hover { color: var(--ink); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card, .band img { transition: none; }
+      .card:hover { transform: none; }
+      .card:hover .band img { transform: none; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Small apps for the GNOME desktop</h1>
+    <p class="lede">Focused, open-source tools for Fedora and Linux. Each one installs as a Flatpak from its own signed repository and updates through GNOME Software.</p>
+  </header>
+
+  <ul class="grid">
+    <li>
+      <a class="card" href="https://brent-holden.github.io/airway/" style="--tint:#ddd3ff">
+        <div class="band"><img src="icons/airway.svg" alt=""></div>
+        <div class="body">
+          <h2 class="name">Airway</h2>
+          <p class="tagline">AirPlay and Chromecast for your Linux desktop. Send sound to speakers, mirror to an Apple TV, or receive from an iPhone.</p>
+          <div class="meta"><span class="chip">Audio &amp; Video</span><span class="go">View app →</span></div>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://brent-holden.github.io/citeline/" style="--tint:#f6d32d">
+        <div class="band"><img src="icons/citeline.svg" alt=""></div>
+        <div class="body">
+          <h2 class="name">Citeline</h2>
+          <p class="tagline">A teleprompter that drops down under your camera and scrolls a script at your reading speed, or follows your voice.</p>
+          <div class="meta"><span class="chip">Office</span><span class="go">View app →</span></div>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://brent-holden.github.io/looky/" style="--tint:#99c1f1">
+        <div class="band"><img src="icons/looky.svg" alt=""></div>
+        <div class="body">
+          <h2 class="name">Looky</h2>
+          <p class="tagline">Browse icon, cursor, GTK and Shell themes from gnome-look.org and install the one you like with a single click.</p>
+          <div class="meta"><span class="chip">Customization</span><span class="go">View app →</span></div>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://brent-holden.github.io/plumb/" style="--tint:#e6e5ea">
+        <div class="band"><img src="icons/plumb.svg" alt=""></div>
+        <div class="body">
+          <h2 class="name">Plumb</h2>
+          <p class="tagline">A live PipeWire patchbay. See where every app's sound goes and drag a port to re-route it.</p>
+          <div class="meta"><span class="chip">Audio</span><span class="go">View app →</span></div>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://brent-holden.github.io/shelfside/" style="--tint:#cfe3fc">
+        <div class="band"><img src="icons/shelfside.svg" alt=""></div>
+        <div class="body">
+          <h2 class="name">Shelfside</h2>
+          <p class="tagline">Named drag-and-drop shelves for files, folders, links and text that survive restarts. Drag in, drag out.</p>
+          <div class="meta"><span class="chip">Productivity</span><span class="go">View app →</span></div>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://brent-holden.github.io/squeezeclip/" style="--tint:#99c1f1">
+        <div class="band"><img src="icons/squeezeclip.svg" alt=""></div>
+        <div class="body">
+          <h2 class="name">SqueezeClip</h2>
+          <p class="tagline">Drop in images, videos or PDFs and get smaller copies back. Originals are never touched.</p>
+          <div class="meta"><span class="chip">Graphics</span><span class="go">View app →</span></div>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://brent-holden.github.io/updatedeck/" style="--tint:#a9cef4">
+        <div class="band"><img src="icons/updatedeck.svg" alt=""></div>
+        <div class="body">
+          <h2 class="name">UpdateDeck</h2>
+          <p class="tagline">RPM, Flatpak and AppImage updates in one calm, read-only inbox, with release notes and a handoff to GNOME Software.</p>
+          <div class="meta"><span class="chip">System</span><span class="go">View app →</span></div>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://brent-holden.github.io/appaway/" style="--tint:#dceafa">
+        <div class="band"><img src="icons/appaway.svg" alt=""></div>
+        <div class="body">
+          <h2 class="name">AppAway</h2>
+          <p class="tagline">Remove an app and only its own private data. See every match and its evidence first; files go to the Trash.</p>
+          <div class="meta"><span class="chip">System</span><span class="go">View app →</span></div>
+        </div>
+      </a>
+    </li>
+  </ul>
+
+  <p class="note">Every page has a one-line <code>flatpak install</code> command and an Install for GNOME button. RPM and DEB packages are on each project's releases page.</p>
+
+  <footer>
+    <a href="https://github.com/brent-holden">Brent Holden on GitHub</a>
+    <span>Open source</span>
+  </footer>
+</main>
+</body>
+</html>
