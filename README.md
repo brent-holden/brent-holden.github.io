@@ -7,6 +7,7 @@ each card linking to that app's own page and Flatpak install.
 |---|---|---|
 | Airway | <https://brent-holden.github.io/airway/> | <https://github.com/brent-holden/airway> |
 | Citeline | <https://brent-holden.github.io/citeline/> | <https://github.com/brent-holden/citeline> |
+| Consistency | <https://brent-holden.github.io/consistency/> | <https://github.com/brent-holden/consistency> |
 | Plumb | <https://brent-holden.github.io/plumb/> | <https://github.com/brent-holden/plumb> |
 | Shelfside | <https://brent-holden.github.io/shelfside/> | <https://github.com/brent-holden/shelfside> |
 | SqueezeClip | <https://brent-holden.github.io/squeezeclip/> | <https://github.com/brent-holden/squeezeclip> |
