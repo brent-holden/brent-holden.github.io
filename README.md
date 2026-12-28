@@ -11,7 +11,7 @@ each card linking to that app's own page and Flatpak install.
 | Shelfside | <https://brent-holden.github.io/shelfside/> | <https://github.com/brent-holden/shelfside> |
 | SqueezeClip | <https://brent-holden.github.io/squeezeclip/> | <https://github.com/brent-holden/squeezeclip> |
 | UpdateDeck | <https://brent-holden.github.io/updatedeck/> | <https://github.com/brent-holden/updatedeck> |
-| Widgetry | <https://brent-holden.github.io/widgetry/> | <https://github.com/brent-holden/widgetry> |
+| Widgetry | <https://brent-holden.github.io/gnome-ext-widgetry/> | <https://github.com/brent-holden/gnome-ext-widgetry> |
 
 It's a single static `index.html` plus each app's icon in `icons/`, served by GitHub
 Pages from `main`. To add an app, copy one `<li>` card, set its `--tint` to the app
